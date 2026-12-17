@@ -1,0 +1,9 @@
+# Replace yourdomain.com with your real domain pointing to your server IP.
+# Caddy automatically obtains and renews free Let's Encrypt HTTPS certificates.
+yourdomain.com {
+	encode gzip
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-For {remote_host}
+	}
+}

@@ -1,0 +1,12 @@
+{
+  "name": "agripulse-portal",
+  "version": "1.0.0",
+  "description": "Agricultural portal with animated farming login background, SQLite user login history, farmer profile editor, soil testing database, and admin dashboard.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

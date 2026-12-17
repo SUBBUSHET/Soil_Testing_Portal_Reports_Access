@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#146c34" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Soil Testing Portal — Appointment &amp; Report Access</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- AUTH VIEW WITH LIVE ANIMATED AGRICULTURAL BACKGROUND -->
+  <section id="authView" class="auth-view">
+    <canvas id="agriSceneCanvas" class="agri-canvas" aria-hidden="true"></canvas>
+    <div class="auth-scrim" aria-hidden="true"></div>
+
+    <div class="auth-lang-float">
+      <select id="authLangSelect" class="lang-select" aria-label="Select Language"></select>
+    </div>
+
+    <div class="auth-container">
+      <div class="auth-brand-banner">
+        <span class="scene-badge">
+          <span class="pulse-dot"></span>
+          <span data-i18n="brandSubtitle">Appointment &amp; Report Access</span>
+        </span>
+        <h1 data-i18n="brandTitle">Soil Testing Portal</h1>
+        <p>Smart Soil Diagnostics, Farmer Marketplace, Live Weather &amp; Testing Lab Access</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Sign In (Login)</button>
+          <button type="button" class="auth-tab" data-auth-tab="signup">Sign Up (Register)</button>
+        </div>
+
+        <div id="authAlert" class="alert hidden" role="alert"></div>
+
+        <!-- LOGIN FORM WITH SEPARATE ROLE OPTIONS -->
+        <form id="loginForm" class="auth-form">
+          <div class="form-group">
+            <label>Select Portal Account Type</label>
+            <div class="role-selector" id="loginRoleSelector">
+              <button type="button" class="role-opt active" data-login-role="farmer">Farmer</button>
+              <button type="button" class="role-opt" data-login-role="testing_center">Testing Center</button>
+              <button type="button" class="role-opt" data-login-role="admin">Admin</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input id="loginEmail" name="email" type="email" placeholder="Enter your email" required autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrap">
+              <input id="loginPassword" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password" />
+              <button type="button" class="toggle-pass" data-target="loginPassword">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">
+            Sign In &amp; Enter Portal
+          </button>
+        </form>
+
+        <!-- SIGNUP FORM WITH FARMER / TESTING CENTER OPTION -->
+        <form id="signupForm" class="auth-form hidden">
+          <div class="form-group">
+            <label>Register As</label>
+            <div class="role-selector" id="signupRoleSelector">
+              <button type="button" class="role-opt active" data-signup-role="farmer">Farmer Account</button>
+              <button type="button" class="role-opt" data-signup-role="testing_center">Soil Testing Center</button>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="signupName" id="signupNameLabel">Full Name *</label>
+              <input id="signupName" name="full_name" type="text" placeholder="e.g. Suresh Patil" required />
+            </div>
+            <div class="form-group">
+              <label for="signupPhone">Phone Number</label>
+              <input id="signupPhone" name="phone" type="text" placeholder="+91 98765 43210" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="signupEmail">Email Address *</label>
+              <input id="signupEmail" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="signupPassword">Set Password * (min 6 chars)</label>
+              <div class="password-wrap">
+                <input id="signupPassword" name="password" type="password" minlength="6" placeholder="Create password" required />
+                <button type="button" class="toggle-pass" data-target="signupPassword">Show</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-3" id="signupFarmerFields">
+            <div class="form-group">
+              <label for="signupVillage">Village / City</label>
+              <input id="signupVillage" name="village" type="text" placeholder="e.g. Mandya" />
+            </div>
+            <div class="form-group">
+              <label for="signupAcres">Farm Size (Acres)</label>
+              <input id="signupAcres" name="farm_size_acres" type="number" step="0.1" min="0" placeholder="5.0" />
+            </div>
+            <div class="form-group">
+              <label for="signupCrop">Primary Crop</label>
+              <input id="signupCrop" name="primary_crop" type="text" placeholder="e.g. Paddy, Wheat" />
+            </div>
+          </div>
+
+          <div class="form-grid-2 hidden" id="signupLabFields">
+            <div class="form-group">
+              <label for="signupLabName">Testing Lab / Center Name *</label>
+              <input id="signupLabName" type="text" placeholder="e.g. GreenSoil Diagnostics Lab" />
+            </div>
+            <div class="form-group">
+              <label for="signupLabCity">Lab City / District *</label>
+              <input id="signupLabCity" type="text" placeholder="e.g. Devanahalli, Bengaluru" />
+            </div>
+            <div class="muted small" style="grid-column: 1 / -1;">
+              Note: Newly registered Soil Testing Centers require Admin verification before signing in.
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="signupSubmitBtn">
+            Create Account &amp; Enter Website
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGGED-IN WEBSITE SHELL -->
+  <section id="portalView" class="portal-view hidden">
+    <!-- TOP NAVIGATION BAR (MATCHING SCREENSHOTS 1 & 2) -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#home" class="brand-link" data-nav="home">
+          <div class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 20h10"/>
+              <path d="M10 20c5.5-2.5.8-6.4 3-10"/>
+              <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/>
+              <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="topbar-title" data-i18n="brandTitle">Soil Testing Portal</div>
+            <div class="topbar-sub" data-i18n="brandSubtitle">Appointment &amp; Report Access</div>
+          </div>
+        </a>
+
+        <nav class="main-nav" id="mainNav">
+          <button type="button" class="nav-link active" data-nav="home" data-i18n="navHome">Home</button>
+          <button type="button" class="nav-link" data-nav="roleDashboard" id="navRolePortalBtn" data-i18n="navFarmerPortal">Farmer Portal</button>
+          <button type="button" class="nav-link" data-nav="soilBooking" data-i18n="navSoilTesting">Soil Testing</button>
+          <button type="button" class="nav-link" data-nav="marketplace" data-i18n="navMarketplace">Marketplace</button>
+          <button type="button" class="nav-link" data-nav="weather" data-i18n="navWeatherMap">Weather &amp; Map</button>
+          <button type="button" class="nav-link" data-nav="services" data-i18n="navAgriServices">Agri Services</button>
+        </nav>
+
+        <div class="topbar-right">
+          <select id="langSelect" class="lang-select" aria-label="Select Regional Language"></select>
+
+          <button type="button" id="cartNavBtn" class="icon-btn cart-btn" title="Shopping Cart">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span id="cartCountBadge" class="cart-badge">0</span>
+          </button>
+
+          <button type="button" id="themeToggleBtn" class="icon-btn" title="Toggle Dark/Light Mode">
+            <span id="themeIcon">🌙</span>
+          </button>
+
+          <button type="button" id="logoutBtn" class="btn btn-primary btn-sm">
+            <span>↪</span> <span data-i18n="navLogout">Logout</span>
+          </button>
+
+          <div class="more-menu-wrap">
+            <button type="button" id="moreMenuBtn" class="icon-btn" title="Portals & Profile Menu">⋮</button>
+            <div id="moreMenuDropdown" class="more-dropdown hidden">
+              <div class="dropdown-section-label">USER &amp; PORTAL OPTIONS</div>
+              <button type="button" class="dropdown-item" data-nav="editProfile">
+                <span>👤</span> Edit Profile (<span id="menuUserRoleText">Farmer</span>)
+              </button>
+              <button type="button" class="dropdown-item" data-switch-portal="farmer">
+                <span>🌾</span> <span data-i18n="navFarmerPortal">Farmer Portal</span>
+              </button>
+              <button type="button" class="dropdown-item" data-switch-portal="testing_center">
+                <span>🔬</span> <span data-i18n="navTestCenter">Testing Center</span>
+              </button>
+              <button type="button" class="dropdown-item" data-switch-portal="admin">
+                <span>🛡️</span> <span data-i18n="navAdminPortal">Admin Portal</span>
+              </button>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item" id="openOrdersBtn">
+                <span>📦</span> My Marketplace Orders
+              </button>
+            </div>
+          </div>
+
+          <button type="button" id="mobileMenuBtn" class="icon-btn mobile-only-btn" aria-label="Open Navigation Menu" aria-expanded="false">☰</button>
+        </div>
+      </div>
+
+      <!-- MOBILE NAVIGATION DRAWER -->
+      <div id="mobileDrawer" class="mobile-drawer hidden">
+        <div class="mobile-drawer-grid">
+          <button type="button" class="mobile-nav-item" data-nav="home" data-i18n="navHome">Home</button>
+          <button type="button" class="mobile-nav-item" data-nav="roleDashboard" id="mobileRolePortalBtn" data-i18n="navFarmerPortal">Farmer Portal</button>
+          <button type="button" class="mobile-nav-item" data-nav="soilBooking" data-i18n="navSoilTesting">Soil Testing</button>
+          <button type="button" class="mobile-nav-item" data-nav="marketplace" data-i18n="navMarketplace">Marketplace</button>
+          <button type="button" class="mobile-nav-item" data-nav="weather" data-i18n="navWeatherMap">Weather &amp; Map</button>
+          <button type="button" class="mobile-nav-item" data-nav="services" data-i18n="navAgriServices">Agri Services</button>
+          <button type="button" class="mobile-nav-item" data-nav="editProfile">Edit Profile</button>
+          <button type="button" class="mobile-nav-item" data-nav="support">Support</button>
+        </div>
+        <div class="mobile-drawer-footer">
+          <button type="button" class="btn btn-sm btn-outline" data-switch-portal="farmer">Farmer</button>
+          <button type="button" class="btn btn-sm btn-outline" data-switch-portal="testing_center">Testing Center</button>
+          <button type="button" class="btn btn-sm btn-outline" data-switch-portal="admin">Admin</button>
+          <button type="button" class="btn btn-sm btn-danger-sm" id="mobileLogoutBtn" data-i18n="navLogout">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HOME VIEW (MATCHING SCREENSHOTS 1, 2, 3, 4) -->
+    <div id="homeView" class="home-view">
+      <!-- HERO BANNER -->
+      <section class="hero-banner">
+        <div class="hero-bg-art" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-left">
+            <div class="hero-welcome-pill">
+              <span>✨</span>
+              <span>Welcome, <strong id="heroUserName">Farmer</strong> • <span data-i18n="heroBadge">Smart Soil Diagnostics</span></span>
+            </div>
+            <h1 data-i18n="heroTitle">Precision Soil Testing &amp; Farmer Access Portal</h1>
+            <p class="hero-desc" data-i18n="heroDesc">
+              Book doorstep soil sample collection, track lab progress in real time, download NPK reports, and trade directly in the farmer marketplace.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-hero-green" data-nav="soilBooking">
+                <span>🧪</span> <span data-i18n="ctaBookSoil">Book Soil Test</span>
+              </button>
+              <button type="button" class="btn btn-hero-amber" data-nav="marketplace">
+                <span>🛍️</span> <span data-i18n="ctaExploreMarket">Explore Marketplace</span>
+              </button>
+              <button type="button" class="btn btn-hero-glass" data-nav="roleDashboard">
+                <span>⊞</span> <span data-i18n="ctaMyDashboard">My Dashboard</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-stats-grid">
+            <div class="hero-stat-card">
+              <div class="stat-icon stat-green">🧪</div>
+              <div class="stat-num" id="heroStatSamples">14,820+</div>
+              <div class="stat-label" data-i18n="statTested">Soil Samples Tested</div>
+            </div>
+            <div class="hero-stat-card">
+              <div class="stat-icon stat-amber">👥</div>
+              <div class="stat-num" id="heroStatFarmers">6,450+</div>
+              <div class="stat-label" data-i18n="statFarmers">Registered Farmers</div>
+            </div>
+            <div class="hero-stat-card">
+              <div class="stat-icon stat-teal">🏢</div>
+              <div class="stat-num" id="heroStatLabs">42</div>
+              <div class="stat-label" data-i18n="statLabs">Accredited Soil Labs</div>
+            </div>
+            <div class="hero-stat-card">
+              <div class="stat-icon stat-lime">📈</div>
+              <div class="stat-num">30%</div>
+              <div class="stat-label" data-i18n="statYield">Avg. Crop Yield Boost</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRECISION AGRICULTURE TOOLS (3 CARDS) -->
+      <section class="home-section">
+        <div class="section-head center">
+          <div class="eyebrow" data-i18n="toolsEyebrow">PRECISION AGRICULTURE TOOLS</div>
+          <h2 data-i18n="toolsHeading">Everything Your Farm Needs in One Place</h2>
+          <p class="muted" data-i18n="toolsSub">
+            Book soil sample pickups, download certified NPK reports, check live GPS weather, and buy or sell directly.
+          </p>
+        </div>
+
+        <div class="tools-grid-3">
+          <div class="card tool-card">
+            <div class="tool-icon-box bg-soft-green">📅</div>
+            <h3 data-i18n="cardSoilTitle">Soil Testing &amp; Reports</h3>
+            <p class="muted" data-i18n="cardSoilDesc">
+              Schedule home or farm sample pickup, track lab stages live, and download printable NPK &amp; pH reports.
+            </p>
+            <button type="button" class="btn btn-primary btn-block" data-nav="soilBooking" data-i18n="ctaBookSoil">Book Soil Test</button>
+          </div>
+
+          <div class="card tool-card">
+            <div class="tool-icon-box bg-soft-amber">🏪</div>
+            <h3 data-i18n="cardMarketTitle">Farmer Marketplace</h3>
+            <p class="muted" data-i18n="cardMarketDesc">
+              Purchase certified seeds and bio-fertilizers, list your harvest, or trade in wholesale bulk quantities.
+            </p>
+            <button type="button" class="btn btn-amber btn-block" data-nav="marketplace" data-i18n="cardMarketBtn">Open Marketplace</button>
+          </div>
+
+          <div class="card tool-card">
+            <div class="tool-icon-box bg-soft-teal">🌦️</div>
+            <h3 data-i18n="cardWeatherTitle">GPS Weather &amp; Nearby Labs</h3>
+            <p class="muted" data-i18n="cardWeatherDesc">
+              Auto-detect Village, Taluk &amp; District, view 5-day rainfall forecasts, and find nearby fertilizer depots on the map.
+            </p>
+            <button type="button" class="btn btn-dark btn-block" data-nav="weather" data-i18n="cardWeatherBtn">View Weather &amp; Map</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BALANCED NPK FERTILIZERS BANNER -->
+      <section class="home-section">
+        <div class="card npk-feature-card">
+          <div class="npk-visual">
+            <svg viewBox="0 0 420 270" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Soil Analysis Lab">
+              <defs>
+                <linearGradient id="labBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e2f3ea"/>
+                  <stop offset="100%" stop-color="#cbe7d8"/>
+                </linearGradient>
+              </defs>
+              <rect width="420" height="270" rx="14" fill="url(#labBg)"/>
+              <rect x="28" y="180" width="364" height="60" rx="10" fill="#ffffff" stroke="#b9dec9"/>
+              <!-- Test tubes -->
+              <rect x="65" y="92" width="24" height="86" rx="12" fill="#ffffff" stroke="#1f7a3e" stroke-width="3"/>
+              <rect x="69" y="128" width="16" height="46" rx="8" fill="#16a34a"/>
+              <rect x="108" y="76" width="24" height="102" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+              <rect x="112" y="114" width="16" height="60" rx="8" fill="#f59e0b"/>
+              <rect x="151" y="98" width="24" height="80" rx="12" fill="#ffffff" stroke="#0369a1" stroke-width="3"/>
+              <rect x="155" y="132" width="16" height="42" rx="8" fill="#0ea5e9"/>
+              <!-- Microscope / Analyzer -->
+              <rect x="230" y="65" width="128" height="112" rx="14" fill="#14582b"/>
+              <rect x="246" y="82" width="96" height="54" rx="8" fill="#dcfce7"/>
+              <text x="294" y="106" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#14582b">pH 6.6 • OPTIMAL</text>
+              <text x="294" y="124" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#15803d">N:265  P:24  K:190</text>
+              <circle cx="268" cy="156" r="8" fill="#4ade80"/>
+              <circle cx="294" cy="156" r="8" fill="#facc15"/>
+              <circle cx="320" cy="156" r="8" fill="#38bdf8"/>
+              <text x="210" y="216" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#16301b">Certified NPK &amp; Soil Health Diagnostics</text>
+            </svg>
+          </div>
+          <div class="npk-info">
+            <span class="pill-tag" data-i18n="npkBadge">Understanding NPK Fertilizers</span>
+            <h2 data-i18n="npkTitle">Balanced NPK Ratios Boost Crop Yield Up To 30%</h2>
+            <p class="muted">
+              Applying fertilizers based on real soil test reports prevents over-application, saves input cost, and keeps soil microbes healthy.
+            </p>
+            <div class="npk-mini-grid">
+              <div class="npk-mini-box">
+                <h4>Nitrogen (N)</h4>
+                <p>Drives leaf growth, chlorophyll, and early vegetative vigor.</p>
+              </div>
+              <div class="npk-mini-box">
+                <h4>Phosphorus (P)</h4>
+                <p>Supports root development, flowering, and strong seed set.</p>
+              </div>
+              <div class="npk-mini-box">
+                <h4>Potassium (K)</h4>
+                <p>Enhances plant vigor, water retention, and disease resistance.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FARMER KNOWLEDGE HUB (4 BOXES MATCHING SCREENSHOTS 3 & 4) -->
+      <section class="home-section">
+        <div class="section-head center">
+          <div class="eyebrow" data-i18n="hubEyebrow">FARMER KNOWLEDGE HUB</div>
+          <h2 data-i18n="hubTitle">Soil Knowledge &amp; Smart Farming Guide</h2>
+          <p class="muted" data-i18n="hubSub">
+            Essential guides on soil types, water movement, sample collection, soil minerals, climate-wise crops, fertilizers, and pest management.
+          </p>
+        </div>
+
+        <div class="knowledge-grid-2">
+          <!-- BOX 1 -->
+          <div class="card knowledge-card">
+            <div class="knowledge-head">
+              <div class="tool-icon-box bg-soft-green">🗂️</div>
+              <div>
+                <div class="box-kicker text-green">BOX 1 • SOIL &amp; WATER</div>
+                <h3>Types of Soil, Water Flow &amp; Best Crops</h3>
+              </div>
+            </div>
+            <p class="muted small">
+              Water infiltration depends on soil texture: sandy soils drain fast, clay retains moisture longer, and loamy soils balance drainage and aeration.
+            </p>
+            <div class="soil-types-grid">
+              <div class="soil-mini bg-mint">
+                <strong>Red Loamy Soil</strong>
+                <span>Water: Moderate drainage. Best Crops: Ragi, Groundnut, Maize, Pulses.</span>
+              </div>
+              <div class="soil-mini bg-mint">
+                <strong>Black Cotton Soil</strong>
+                <span>Water: High retention, slow drain. Best Crops: Cotton, Soybean, Sorghum.</span>
+              </div>
+              <div class="soil-mini bg-mint">
+                <strong>Sandy Loam Soil</strong>
+                <span>Water: Fast percolation. Best Crops: Watermelon, Bajra, Carrot, Onion.</span>
+              </div>
+              <div class="soil-mini bg-mint">
+                <strong>Alluvial &amp; Clay Loam</strong>
+                <span>Water: Rich moisture hold. Best Crops: Paddy, Sugarcane, Vegetables.</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-soft-green btn-block" data-guide="soilWater">Explore Soil &amp; Water Guide</button>
+          </div>
+
+          <!-- BOX 2 -->
+          <div class="card knowledge-card">
+            <div class="knowledge-head">
+              <div class="tool-icon-box bg-soft-amber">⛏️</div>
+              <div>
+                <div class="box-kicker text-amber">BOX 2 • SAMPLING STEPS</div>
+                <h3>How to Collect Soil for Testing</h3>
+              </div>
+            </div>
+            <p class="muted small">
+              Accurate lab reports start with clean, representative soil sampling across your farmland before fertilizer application.
+            </p>
+            <div class="steps-list">
+              <div class="step-pill">1. Walk in a <strong>zig-zag pattern</strong> and pick 8–10 spots per plot (avoid bunds, compost heaps, and wet patches).</div>
+              <div class="step-pill">2. Clear surface leaves, dig a <strong>V-shaped pit 15 cm (6 inches)</strong> deep, and cut a uniform 2 cm slice.</div>
+              <div class="step-pill">3. Mix all sub-samples in a clean bucket, <strong>quarter</strong> them down to <strong>500 g</strong>, and <strong>shade-dry</strong> (never sun/oven dry).</div>
+              <div class="step-pill">4. Pack in a clean bag with Plot ID, Farmer Name, Crop &amp; Date, then hand over or book pickup.</div>
+            </div>
+            <button type="button" class="btn btn-soft-amber btn-block" data-guide="sampling">View Sampling Checklist</button>
+          </div>
+
+          <!-- BOX 3 -->
+          <div class="card knowledge-card">
+            <div class="knowledge-head">
+              <div class="tool-icon-box bg-soft-green">💎</div>
+              <div>
+                <div class="box-kicker text-green">BOX 3 • MINERALS &amp; CARE</div>
+                <h3>Soil Minerals &amp; Protecting Soil Quality</h3>
+              </div>
+            </div>
+            <div class="minerals-grid-2">
+              <div class="soil-mini bg-mint">
+                <strong>Key Soil Minerals</strong>
+                <span><strong>Primary:</strong> Nitrogen (N), Phosphorus (P), Potassium (K).</span>
+                <span><strong>Secondary:</strong> Calcium (Ca), Magnesium (Mg), Sulphur (S).</span>
+                <span><strong>Micro:</strong> Zinc (Zn), Iron (Fe), Boron (B), Manganese (Mn).</span>
+              </div>
+              <div class="soil-mini bg-mint">
+                <strong>Improve &amp; Protect Soil</strong>
+                <span>• Add Farmyard Manure (FYM), Vermicompost &amp; Green Manure.</span>
+                <span>• Practice legume crop rotation &amp; organic mulching.</span>
+                <span>• Balance pH (Lime for acidic, Gypsum for alkaline soil).</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-soft-green btn-block" data-guide="minerals">Soil Mineral &amp; Health Guide</button>
+          </div>
+
+          <!-- BOX 4 -->
+          <div class="card knowledge-card">
+            <div class="knowledge-head">
+              <div class="tool-icon-box bg-soft-amber">🐞</div>
+              <div>
+                <div class="box-kicker text-amber">BOX 4 • CLIMATE, PESTS &amp; NUTRITION</div>
+                <h3>Climate Crops, Diseases, Fertilizers &amp; Insects</h3>
+              </div>
+            </div>
+            <div class="steps-list">
+              <div class="step-pill">
+                <strong>Climate-Wise Crops</strong><br/>
+                <strong>Kharif (Monsoon):</strong> Paddy, Ragi, Maize, Cotton. <strong>Rabi (Winter):</strong> Chickpea, Wheat, Mustard. <strong>Zaid (Summer):</strong> Watermelon, Cucumber, Green Gram.
+              </div>
+              <div class="step-pill">
+                <strong>Diseases &amp; Fertilizers</strong><br/>
+                <strong>Leaf Blast / Blight:</strong> Avoid excess Urea; use balanced NPK + Trichoderma / bio-fungicide. <strong>Root Rot:</strong> Improve drainage + Neem Cake.
+              </div>
+              <div class="step-pill">
+                <strong>Crop &amp; Soil Insects</strong><br/>
+                <strong>Soil Pests (White Grub, Termites, Nematodes):</strong> Deep summer ploughing + Neem Cake. <strong>Crop Pests (Stem Borer, Aphids):</strong> Pheromone traps + Neem oil spray.
+              </div>
+            </div>
+            <button type="button" class="btn btn-soft-amber btn-block" data-guide="climate">Open Climate &amp; Pest Reference</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- DARK GREEN FOOTER (MATCHING SCREENSHOT 4) -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-col">
+            <div class="footer-brand">
+              <div class="logo-mark">🌱</div>
+              <strong data-i18n="brandTitle">Soil Testing Portal</strong>
+            </div>
+            <p class="footer-text">
+              Empowering farmers with precision soil diagnostics, instant lab reports, localized weather, and a trusted agricultural marketplace.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Farmer Services</h4>
+            <button type="button" class="footer-link" data-nav="soilBooking">Book Soil Test</button>
+            <button type="button" class="footer-link" data-nav="soilReports">Download Soil Reports</button>
+            <button type="button" class="footer-link" data-nav="marketplace">Buy &amp; Sell Marketplace</button>
+            <button type="button" class="footer-link" data-nav="weather">GPS Weather &amp; Nearby Shops</button>
+          </div>
+
+          <div class="footer-col">
+            <h4>Platform &amp; Portals</h4>
+            <button type="button" class="footer-link" data-nav="services">Agri Services &amp; NPK Calculator</button>
+            <button type="button" class="footer-link" data-switch-portal="testing_center">Testing Center Portal</button>
+            <button type="button" class="footer-link" data-switch-portal="admin">Admin &amp; Login History</button>
+            <button type="button" class="footer-link" data-nav="support">Contact &amp; Helpdesk</button>
+          </div>
+
+          <div class="footer-col">
+            <h4>24/7 Farmer Helpline</h4>
+            <p class="footer-text">Kisan Call Support: 1800-180-1551</p>
+            <p class="footer-text">Bengaluru Rural Agri Hub, Karnataka</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          © 2026 Soil Testing Portal — Appointment &amp; Report Access. All rights reserved.
+        </div>
+      </footer>
+    </div>
+
+    <!-- WORKSPACE SHELL (SIDEBAR + ACTIVE VIEW FOR PORTALS, MARKETPLACE, WEATHER, PROFILE, ADMIN) -->
+    <div id="workspaceShell" class="workspace-shell hidden">
+      <aside class="sidebar card">
+        <div class="sidebar-user">
+          <div class="avatar-circle" id="sidebarAvatar">👨‍🌾</div>
+          <div class="sidebar-user-meta">
+            <strong id="sidebarUserName">User</strong>
+            <span id="sidebarUserLoc" class="muted small">Karnataka, India</span>
+            <span id="sidebarRoleBadge" class="role-badge">FARMER</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+          <button type="button" class="side-link" data-nav="roleDashboard" id="sideRoleDashBtn">
+            <span>⊞</span> <span id="sideRoleDashLabel">Farmer Dashboard</span>
+          </button>
+          <button type="button" class="side-link" data-nav="farmlands" id="sideFarmlandsBtn">
+            <span>📍</span> <span>My Farmlands</span>
+          </button>
+          <button type="button" class="side-link" data-nav="soilBooking">
+            <span>📅</span> <span>Soil Test Booking</span>
+          </button>
+          <button type="button" class="side-link" data-nav="soilReports">
+            <span>📄</span> <span>Soil Reports</span>
+          </button>
+          <button type="button" class="side-link" data-nav="marketplace">
+            <span>🏪</span> <span>Farmer Marketplace</span>
+          </button>
+          <button type="button" class="side-link" data-nav="weather">
+            <span>🌦️</span> <span>Weather &amp; GPS Map</span>
+          </button>
+          <button type="button" class="side-link" data-nav="services">
+            <span>⚙️</span> <span>Agri Services</span>
+          </button>
+          <button type="button" class="side-link" data-nav="editProfile">
+            <span>✏️</span> <span>Edit My Profile</span>
+          </button>
+          <button type="button" class="side-link" data-nav="support">
+            <span>🎧</span> <span>Contact Support</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="workspace-main">
+        <!-- PANEL: FARMER DASHBOARD -->
+        <section id="panelFarmerDashboard" class="ws-panel hidden">
+          <div class="hero-strip">
+            <div>
+              <h2 id="farmerGreeting">Welcome back</h2>
+              <p>Manage your farmlands, book soil diagnostics, inspect NPK reports, and trade on the marketplace.</p>
+            </div>
+            <div class="kpi-mini-row">
+              <div class="kpi-mini">
+                <span class="kpi-label">Farm Size</span>
+                <strong id="fKpiAcres">0 ac</strong>
+              </div>
+              <div class="kpi-mini">
+                <span class="kpi-label">Primary Crop</span>
+                <strong id="fKpiCrop">—</strong>
+              </div>
+              <div class="kpi-mini">
+                <span class="kpi-label">Soil Tests</span>
+                <strong id="fKpiSoil">0</strong>
+              </div>
+              <div class="kpi-mini">
+                <span class="kpi-label">Active Crops</span>
+                <strong id="fKpiCrops">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-actions-row">
+            <button type="button" class="card qa-card" data-nav="soilBooking">
+              <strong>+ Book New Soil Test</strong>
+              <span class="muted small">Request sample pickup</span>
+            </button>
+            <button type="button" class="card qa-card" data-nav="editProfile">
+              <strong>Edit Farmer Profile</strong>
+              <span class="muted small">Update village, crops &amp; soil</span>
+            </button>
+            <button type="button" class="card qa-card" data-nav="marketplace">
+              <strong>Open Marketplace</strong>
+              <span class="muted small">Buy supplies or sell harvest</span>
+            </button>
+            <button type="button" class="card qa-card" data-nav="weather">
+              <strong>Check Weather &amp; Labs</strong>
+              <span class="muted small">5-day forecast &amp; map</span>
+            </button>
+          </div>
+
+          <div class="card panel">
+            <div class="panel-header">
+              <h3>Recent Soil Testing Status</h3>
+              <button type="button" class="btn btn-sm btn-outline" data-nav="soilReports">View All Reports</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sample Code</th>
+                    <th>Field Plot</th>
+                    <th>Testing Center</th>
+                    <th>pH / NPK</th>
+                    <th>Status</th>
+                    <th>Recommendation</th>
+                  </tr>
+                </thead>
+                <tbody id="farmerDashSoilTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL: MY FARMLANDS (CROPS) -->
+        <section id="panelFarmlands" class="ws-panel hidden">
+          <div class="split-layout">
+            <div class="card panel">
+              <div class="panel-header">
+                <h3>Add Crop &amp; Field Record</h3>
+              </div>
+              <form id="farmerCropForm" class="structured-form">
+                <div class="form-group">
+                  <label for="fCropName">Crop Name *</label>
+                  <input id="fCropName" name="crop_name" type="text" placeholder="e.g. Organic Wheat" required />
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="fCropSeason">Season</label>
+                    <input id="fCropSeason" name="season" type="text" value="Rabi 2026" />
+                  </div>
+                  <div class="form-group">
+                    <label for="fCropArea">Area (Acres)</label>
+                    <input id="fCropArea" name="area_acres" type="number" step="0.1" value="1.5" />
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="fCropSowing">Sowing Date</label>
+                    <input id="fCropSowing" name="sowing_date" type="date" />
+                  </div>
+                  <div class="form-group">
+                    <label for="fCropHealth">Health Status</label>
+                    <select id="fCropHealth" name="health_status">
+                      <option value="Healthy">Healthy</option>
+                      <option value="Needs Water">Needs Water</option>
+                      <option value="Pest Alert">Pest Alert</option>
+                      <option value="Harvested">Harvested</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="fCropNotes">Field Notes</label>
+                  <input id="fCropNotes" name="notes" type="text" placeholder="Fertilizer schedule, irrigation notes..." />
+                </div>
+                <button type="submit" class="btn btn-primary">Save Crop Record</button>
+              </form>
+            </div>
+
+            <div class="card panel">
+              <div class="panel-header">
+                <h3>My Farmlands &amp; Crops</h3>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Crop</th>
+                      <th>Season</th>
+                      <th>Area</th>
+                      <th>Sowing Date</th>
+                      <th>Health</th>
+                      <th>Notes</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="farmerCropsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL: SOIL TEST BOOKING & REPORTS -->
+        <section id="panelSoilTesting" class="ws-panel hidden">
+          <div class="split-layout">
+            <div class="card panel">
+              <div class="panel-header">
+                <h3>Book Soil Sample Collection</h3>
+              </div>
+              <form id="farmerSoilForm" class="structured-form">
+                <div class="form-group">
+                  <label for="fSoilField">Field / Plot Name *</label>
+                  <input id="fSoilField" name="field_name" type="text" placeholder="e.g. South Borewell Plot" required />
+                </div>
+                <div class="form-group">
+                  <label for="fSoilTestingCenter">Select Verified Soil Testing Center *</label>
+                  <select id="fSoilTestingCenter" name="testing_center_id" required>
+                    <option value="">Loading verified testing centers...</option>
+                  </select>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="fSoilTexture">Soil Texture</label>
+                    <select id="fSoilTexture" name="soil_texture">
+                      <option value="Red Loam">Red Loam</option>
+                      <option value="Clay Loam">Clay Loam</option>
+                      <option value="Sandy Loam">Sandy Loam</option>
+                      <option value="Black Soil">Black Soil</option>
+                      <option value="Silt Loam">Silt Loam</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="fSoilMoisture">Moisture % (optional)</label>
+                    <input id="fSoilMoisture" name="moisture_pct" type="number" step="0.1" placeholder="28.5" />
+                  </div>
+                </div>
+                <div class="form-grid-4">
+                  <div class="form-group">
+                    <label for="fSoilPh">pH</label>
+                    <input id="fSoilPh" name="ph_level" type="number" step="0.1" min="0" max="14" placeholder="—" />
+                  </div>
+                  <div class="form-group">
+                    <label for="fSoilN">N</label>
+                    <input id="fSoilN" name="nitrogen_n" type="number" step="1" placeholder="—" />
+                  </div>
+                  <div class="form-group">
+                    <label for="fSoilP">P</label>
+                    <input id="fSoilP" name="phosphorus_p" type="number" step="0.5" placeholder="—" />
+                  </div>
+                  <div class="form-group">
+                    <label for="fSoilK">K</label>
+                    <input id="fSoilK" name="potassium_k" type="number" step="1" placeholder="—" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="fSoilNotes">Farmer Notes / Pickup Address</label>
+                  <input id="fSoilNotes" name="recommendation" type="text" placeholder="Optional pickup instructions" />
+                </div>
+                <button type="submit" class="btn btn-primary">Book Soil Sample Pickup</button>
+              </form>
+            </div>
+
+            <div class="card panel">
+              <div class="panel-header">
+                <h3>Soil Testing Samples &amp; Reports</h3>
+                <button type="button" class="btn btn-sm btn-outline" id="refreshFarmerSoilBtn">Refresh</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Sample Code</th>
+                      <th>Field</th>
+                      <th>Testing Center</th>
+                      <th>pH / NPK</th>
+                      <th>Moisture</th>
+                      <th>Status</th>
+                      <th>Recommendation</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="farmerSoilTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL: FARMER MARKETPLACE (MATCHING SCREENSHOT 6) -->
+        <section id="panelMarketplace" class="ws-panel hidden">
+          <div class="mkt-header-bar">
+            <div>
+              <h2 data-i18n="mktTitle">Farmer Marketplace</h2>
+              <p class="muted" data-i18n="mktSub">Buy agricultural supplies, sell your harvest directly, or trade in wholesale bulk lots.</p>
+            </div>
+            <button type="button" id="openListProductBtn" class="btn btn-amber" data-i18n="mktListBtn">+ List Harvest / Bulk Lot</button>
+          </div>
+
+          <div class="card mkt-filter-bar">
+            <div class="mkt-filter-pills" id="mktFilterPills">
+              <button type="button" class="filter-pill active" data-mkt-type="" data-i18n="mktAll">All Listings</button>
+              <button type="button" class="filter-pill" data-mkt-type="supply" data-i18n="mktSupplies">Buy Supplies</button>
+              <button type="button" class="filter-pill" data-mkt-type="produce" data-i18n="mktProduce">Farmer Crops (Sell)</button>
+              <button type="button" class="filter-pill" data-mkt-type="wholesale" data-i18n="mktWholesale">Wholesale Bulk</button>
+            </div>
+            <input id="mktSearchInput" type="search" placeholder="Search seeds, fertilizers, crops..." />
+          </div>
+
+          <div id="mktGrid" class="mkt-grid"></div>
+        </section>
+
+        <!-- PANEL: WEATHER & GPS MAP (MATCHING SCREENSHOT 7) -->
+        <section id="panelWeatherMap" class="ws-panel hidden">
+          <div class="mkt-header-bar">
+            <div>
+              <h2 data-i18n="weatherTitle">Automatic GPS Location, Weather &amp; Nearby Shops</h2>
+              <p class="muted" data-i18n="weatherSub">Detect your Village, Taluk, District, and State, check rainfall forecasts, and locate nearby fertilizer &amp; soil labs.</p>
+            </div>
+            <div class="toolbar">
+              <select id="weatherRegionSelect">
+                <option value="devanahalli">Devanahalli, Bengaluru Rural</option>
+                <option value="kolar">Nandigama, Kolar</option>
+                <option value="mandya">Mandya Agri Zone</option>
+                <option value="mysuru">Mysuru Cauvery Belt</option>
+                <option value="tumakuru">Tumakuru Dryland Hub</option>
+              </select>
+              <button type="button" id="detectGpsBtn" class="btn btn-primary">📍 Auto-Detect GPS</button>
+            </div>
+          </div>
+
+          <div class="weather-map-grid">
+            <div class="card panel weather-card">
+              <div class="weather-top">
+                <div>
+                  <span class="muted small">Confirmed Location</span>
+                  <h3 id="wLocationName">Kundana, Devanahalli</h3>
+                  <div class="text-green small" id="wLocationCoords">Bengaluru Rural, Karnataka (13.23°N, 77.70°E)</div>
+                </div>
+                <div class="weather-temp-box">
+                  <strong id="wTemp">27°C</strong>
+                  <span id="wCond" class="muted small">Partly Cloudy</span>
+                </div>
+              </div>
+
+              <div class="weather-metrics-3">
+                <div class="w-metric">
+                  <span>Rainfall</span>
+                  <strong id="wRain">14 mm</strong>
+                </div>
+                <div class="w-metric">
+                  <span>Humidity</span>
+                  <strong id="wHumidity">68%</strong>
+                </div>
+                <div class="w-metric">
+                  <span>Wind</span>
+                  <strong id="wWind">11 km/h</strong>
+                </div>
+              </div>
+
+              <div class="forecast-title">5-DAY FARM FORECAST</div>
+              <div class="forecast-5-grid" id="wForecastGrid"></div>
+            </div>
+
+            <div class="card panel map-card">
+              <div class="panel-header wrap">
+                <h4>Interactive Map: Soil Labs &amp; Nearby Fertilizer Shops</h4>
+                <span class="muted small">Click markers for details</span>
+              </div>
+              <div class="interactive-map-wrap">
+                <canvas id="gpsMapCanvas" class="gps-map-canvas"></canvas>
+                <div class="map-zoom-controls">
+                  <button type="button" id="mapZoomIn" aria-label="Zoom In">+</button>
+                  <button type="button" id="mapZoomOut" aria-label="Zoom Out">−</button>
+                </div>
+                <div id="mapPinPopup" class="map-pin-popup hidden"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL: AGRI SERVICES -->
+        <section id="panelAgriServices" class="ws-panel hidden">
+          <div class="hero-strip">
+            <div>
+              <h2>Smart Agri Services &amp; NPK Dosage Calculator</h2>
+              <p>Calculate recommended fertilizer quantities from your soil test results and browse accredited labs.</p>
+            </div>
+          </div>
+
+          <div class="split-layout">
+            <div class="card panel">
+              <div class="panel-header">
+                <h3>NPK Fertilizer Dosage Calculator</h3>
+              </div>
+              <form id="npkCalcForm" class="structured-form">
+                <div class="form-group">
+                  <label for="calcCrop">Target Crop</label>
+                  <select id="calcCrop">
+                    <option value="paddy">Paddy (Rice)</option>
+                    <option value="ragi">Finger Millet (Ragi)</option>
+                    <option value="tomato">Hybrid Tomato</option>
+                    <option value="sugarcane">Sugarcane</option>
+                    <option value="groundnut">Groundnut</option>
+                  </select>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="calcAcres">Area (Acres)</label>
+                    <input id="calcAcres" type="number" step="0.5" min="0.5" value="2" />
+                  </div>
+                  <div class="form-group">
+                    <label for="calcPh">Soil pH (from report)</label>
+                    <input id="calcPh" type="number" step="0.1" value="6.5" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Calculate Fertilizer Plan</button>
+              </form>
+              <div id="calcResultBox" class="calc-result hidden"></div>
+            </div>
+
+            <div class="card panel">
+              <div class="panel-header">
+                <h3>Accredited Soil Testing Centers &amp; Services</h3>
+              </div>
+              <div class="services-list">
+                <div class="service-item">
+                  <strong>AgriLab Soil Testing Center — Devanahalli</strong>
+                  <p class="muted small">Complete pH, EC, NPK, Organic Carbon &amp; Micronutrients (Zn, B, Fe). Turnaround: 24–48 hrs.</p>
+                </div>
+                <div class="service-item">
+                  <strong>Kolar District Soil Health Lab</strong>
+                  <p class="muted small">Doorstep sample collection, irrigation water salinity testing, and lime/gypsum advisory.</p>
+                </div>
+                <div class="service-item">
+                  <strong>GKVK Precision Agronomy Hub</strong>
+                  <p class="muted small">Seed germination testing, microbial bio-fertilizer supply, and pest diagnostics.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL: CONTACT SUPPORT -->
+        <section id="panelSupport" class="ws-panel hidden">
+          <div class="card panel">
+            <div class="panel-header">
+              <h3>Contact &amp; 24/7 Farmer Support</h3>
+            </div>
+            <div class="tools-grid-3">
+              <div class="soil-mini bg-mint">
+                <strong>Kisan Call Center</strong>
+                <span>Toll-Free: <strong>1800-180-1551</strong> (6:00 AM – 10:00 PM)</span>
+              </div>
+              <div class="soil-mini bg-mint">
+                <strong>Soil Lab Helpdesk</strong>
+                <span>Email: <strong>lab@agripulse.com</strong> • Pickup &amp; Report Support</span>
+              </div>
+              <div class="soil-mini bg-mint">
+                <strong>Regional Agri Hub</strong>
+                <span>Devanahalli, Bengaluru Rural, Karnataka 562110</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL: UNIVERSAL EDIT PROFILE (ALL ROLES: FARMER, TESTING CENTER, ADMIN) -->
+        <section id="panelEditProfile" class="ws-panel hidden">
+          <div class="card panel">
+            <div class="panel-header wrap">
+              <div>
+                <h3 data-i18n="editProfileTitle">Edit User Profile</h3>
+                <p class="muted">Available for Farmers, Testing Centers, and Admins. All updates save directly to the database.</p>
+              </div>
+              <span class="muted small" id="profileUpdatedAt">Last saved: —</span>
+            </div>
+
+            <form id="universalProfileForm" class="structured-form">
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="profFullName">Full Name *</label>
+                  <input id="profFullName" name="full_name" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label for="profEmail">Email (Login ID)</label>
+                  <input id="profEmail" type="email" disabled />
+                </div>
+                <div class="form-group">
+                  <label for="profPhone">Phone Number</label>
+                  <input id="profPhone" name="phone" type="text" placeholder="+91 ..." />
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="profVillage">Village / City</label>
+                  <input id="profVillage" name="village" type="text" />
+                </div>
+                <div class="form-group">
+                  <label for="profDistrict">District</label>
+                  <input id="profDistrict" name="district" type="text" />
+                </div>
+                <div class="form-group">
+                  <label for="profState">State</label>
+                  <input id="profState" name="state" type="text" />
+                </div>
+              </div>
+
+              <div class="form-grid-4" id="profFarmerOnlyRow">
+                <div class="form-group">
+                  <label for="profAcres">Farm Size (Acres)</label>
+                  <input id="profAcres" name="farm_size_acres" type="number" step="0.1" min="0" />
+                </div>
+                <div class="form-group">
+                  <label for="profCrop">Primary Crop</label>
+                  <input id="profCrop" name="primary_crop" type="text" />
+                </div>
+                <div class="form-group">
+                  <label for="profSoilType">Soil Type</label>
+                  <select id="profSoilType" name="soil_type">
+                    <option value="Loamy">Loamy</option>
+                    <option value="Red Loamy">Red Loamy</option>
+                    <option value="Clay Loam">Clay Loam</option>
+                    <option value="Sandy Loam">Sandy Loam</option>
+                    <option value="Black Cotton Soil">Black Cotton Soil</option>
+                    <option value="Alluvial">Alluvial</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="profIrrigation">Irrigation Method</label>
+                  <select id="profIrrigation" name="irrigation_method">
+                    <option value="Drip Irrigation">Drip Irrigation</option>
+                    <option value="Sprinkler">Sprinkler</option>
+                    <option value="Canal / Flood">Canal / Flood</option>
+                    <option value="Rainfed">Rainfed</option>
+                    <option value="Borewell">Borewell</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="form-group" id="profLabWrap">
+                  <label for="profLabName">Testing Center / Organization</label>
+                  <input id="profLabName" name="lab_name" type="text" placeholder="Lab or department name" />
+                </div>
+                <div class="form-group">
+                  <label for="profExp">Experience (Years)</label>
+                  <input id="profExp" name="experience_years" type="number" min="0" max="90" />
+                </div>
+                <div class="form-group">
+                  <label for="profLang">Preferred Regional Language</label>
+                  <select id="profLang" name="preferred_language"></select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="profBio">Profile Notes / Bio</label>
+                <input id="profBio" name="bio" type="text" placeholder="Notes, certifications, irrigation details..." />
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" data-i18n="saveProfileBtn">Save Profile Changes</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- PANEL: TESTING CENTER PORTAL -->
+        <section id="panelTestingCenter" class="ws-panel hidden">
+          <div class="hero-strip hero-strip-lab">
+            <div>
+              <h2 id="labGreeting">Soil Testing Center Portal</h2>
+              <p>Collect farmer soil samples, enter laboratory pH/NPK readings, and update sample testing statuses.</p>
+            </div>
+            <div class="toolbar">
+              <button type="button" id="labCollectSampleBtn" class="btn btn-amber">+ Collect New Soil Sample</button>
+              <button type="button" id="labRefreshBtn" class="btn btn-hero-glass">Refresh Samples</button>
+            </div>
+          </div>
+
+          <section class="kpi-grid">
+            <div class="card kpi-card">
+              <span class="kpi-label">Total Soil Samples</span>
+              <strong class="kpi-value" id="lKpiTotal">0</strong>
+              <span class="kpi-sub">All farmer fields</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Pending Collection</span>
+              <strong class="kpi-value" id="lKpiPending">0</strong>
+              <span class="kpi-sub">Awaiting pickup</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Collected / In Testing</span>
+              <strong class="kpi-value" id="lKpiActive">0</strong>
+              <span class="kpi-sub">Sample Collected or In Progress</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Completed / Action Needed</span>
+              <strong class="kpi-value" id="lKpiDone">0</strong>
+              <span class="kpi-sub">Reports ready</span>
+            </div>
+          </section>
+
+          <section class="card panel">
+            <div class="panel-header wrap">
+              <div>
+                <h3>Soil Sample Collection &amp; Lab Queue</h3>
+                <p class="muted">Mark samples as collected, enter NPK/pH measurements, and update testing status.</p>
+              </div>
+              <div class="toolbar">
+                <input id="labSearchInput" type="search" placeholder="Search sample code, farmer, field..." />
+                <select id="labStatusFilter">
+                  <option value="">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Sample Collected">Sample Collected</option>
+                  <option value="Testing In Progress">Testing In Progress</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Action Needed">Action Needed</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sample Code</th>
+                    <th>Farmer &amp; Location</th>
+                    <th>Field Plot</th>
+                    <th>pH / EC</th>
+                    <th>N - P - K</th>
+                    <th>Moisture</th>
+                    <th>Status</th>
+                    <th>Collected / Tested By</th>
+                    <th>Recommendation</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="labSoilTbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- PANEL: ADMIN PORTAL -->
+        <section id="panelAdmin" class="ws-panel hidden">
+          <div class="hero-strip hero-strip-admin">
+            <div>
+              <h2>Admin Database &amp; Operations Portal</h2>
+              <p>Track user login history, edit any user profile, and monitor soil testing, crops, and marketplace orders.</p>
+            </div>
+            <button type="button" id="adminRefreshAllBtn" class="btn btn-amber">Refresh All Databases</button>
+          </div>
+
+          <section class="kpi-grid">
+            <div class="card kpi-card">
+              <span class="kpi-label">Total Logins (Success + Signup)</span>
+              <strong class="kpi-value" id="aKpiLogins">0</strong>
+              <span class="kpi-sub" id="aKpiFailed">0 failed attempts</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Registered Farmers</span>
+              <strong class="kpi-value" id="aKpiFarmers">0</strong>
+              <span class="kpi-sub" id="aKpiUsers">0 total accounts</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Soil Testing Records</span>
+              <strong class="kpi-value" id="aKpiSoil">0</strong>
+              <span class="kpi-sub" id="aKpiPendingSoil">0 pending / action</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Crop &amp; Market Records</span>
+              <strong class="kpi-value" id="aKpiCrops">0</strong>
+              <span class="kpi-sub" id="aKpiOrders">0 marketplace orders</span>
+            </div>
+          </section>
+
+          <nav class="subnav" id="adminNav">
+            <button type="button" class="subnav-btn active" data-admin-tab="loginHistory">User Login History</button>
+            <button type="button" class="subnav-btn" data-admin-tab="testingCenters">Testing Centers <span id="adminPendingLabsBadge" class="badge badge-pending hidden">0</span></button>
+            <button type="button" class="subnav-btn" data-admin-tab="farmers">Farmer Profiles</button>
+            <button type="button" class="subnav-btn" data-admin-tab="soil">Soil Testing Database</button>
+            <button type="button" class="subnav-btn" data-admin-tab="crops">Crop Records</button>
+            <button type="button" class="subnav-btn" data-admin-tab="dbInspector">Database &amp; Export</button>
+          </nav>
+
+          <section id="adminTabLoginHistory" class="card panel">
+            <div class="panel-header wrap">
+              <div>
+                <h3>User Login History Database</h3>
+                <p class="muted">Every sign-in, sign-up, and failed attempt recorded live.</p>
+              </div>
+              <div class="toolbar">
+                <input id="loginSearchInput" type="search" placeholder="Search name or email..." />
+                <select id="loginStatusFilter">
+                  <option value="">All Statuses</option>
+                  <option value="SUCCESS">SUCCESS</option>
+                  <option value="SIGNUP">SIGNUP</option>
+                  <option value="FAILED">FAILED</option>
+                </select>
+                <a class="btn btn-sm btn-outline" href="/api/admin/export/login_history?format=csv">Export CSV</a>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>User Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>IP Address</th>
+                    <th>Client / Browser</th>
+                    <th>Login Date &amp; Time</th>
+                  </tr>
+                </thead>
+                <tbody id="adminLoginHistoryTbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="adminTabTestingCenters" class="card panel hidden">
+            <div class="panel-header wrap">
+              <div>
+                <h3>Soil Testing Center Registration &amp; Verification</h3>
+                <p class="muted">Approve or reject newly registered testing centers. Verified centers appear in farmer soil test booking.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Lab / Center Name</th>
+                    <th>Contact &amp; Email</th>
+                    <th>Location &amp; Phone</th>
+                    <th>Assigned Tests</th>
+                    <th>Verification Status</th>
+                    <th>Admin Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminTestingCentersTbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="adminTabFarmers" class="card panel hidden">
+            <div class="panel-header wrap">
+              <div>
+                <h3>Farmer Profiles Database</h3>
+                <p class="muted">View and edit any farmer's profile data stored in the database.</p>
+              </div>
+              <a class="btn btn-sm btn-outline" href="/api/admin/export/farmer_profiles?format=csv">Export CSV</a>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Farmer Name</th>
+                    <th>Email &amp; Phone</th>
+                    <th>Location</th>
+                    <th>Farm Size</th>
+                    <th>Primary Crop &amp; Soil</th>
+                    <th>Tests / Crops</th>
+                    <th>Last Login</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminFarmersTbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="adminTabSoil" class="card panel hidden">
+            <div class="panel-header wrap">
+              <div>
+                <h3>Soil Testing Laboratory Database</h3>
+                <p class="muted">Manage all farmer soil samples, NPK/pH values, and agronomic recommendations.</p>
+              </div>
+              <div class="toolbar">
+                <button type="button" class="btn btn-sm btn-primary" id="adminAddSoilBtn">+ Add Soil Test</button>
+                <a class="btn btn-sm btn-outline" href="/api/admin/export/soil_tests?format=csv">Export CSV</a>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sample Code</th>
+                    <th>Farmer</th>
+                    <th>Field &amp; Testing Center</th>
+                    <th>pH / EC</th>
+                    <th>N - P - K</th>
+                    <th>Moisture / OC</th>
+                    <th>Status</th>
+                    <th>Collected / Tested By</th>
+                    <th>Recommendation</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminSoilTbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="adminTabCrops" class="card panel hidden">
+            <div class="panel-header wrap">
+              <div>
+                <h3>Crop &amp; Field Records Database</h3>
+                <p class="muted">All crop plantings, seasons, and field health updates across registered farmers.</p>
+              </div>
+              <a class="btn btn-sm btn-outline" href="/api/admin/export/crop_records?format=csv">Export CSV</a>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Farmer</th>
+                    <th>Crop Name</th>
+                    <th>Season</th>
+                    <th>Area (Acres)</th>
+                    <th>Sowing Date</th>
+                    <th>Health Status</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="adminCropsTbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="adminTabDbInspector" class="card panel hidden">
+            <div class="panel-header">
+              <div>
+                <h3>Database Tables &amp; Live Row Inspector</h3>
+                <p class="muted">Click "Inspect Rows" on any table to verify stored records in real time.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Table Name</th>
+                    <th>Description</th>
+                    <th>Row Count</th>
+                    <th>Inspect &amp; Download</th>
+                  </tr>
+                </thead>
+                <tbody id="adminDbTablesTbody"></tbody>
+              </table>
+            </div>
+
+            <div id="dbTablePreviewCard" class="db-preview hidden">
+              <div class="panel-header wrap">
+                <div>
+                  <h4 id="dbPreviewTitle">Table Rows</h4>
+                  <p class="muted small">Live rows read directly from database</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline" id="closeDbPreviewBtn">Close Preview</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead id="dbPreviewThead"></thead>
+                  <tbody id="dbPreviewTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </section>
+
+  <!-- MODAL: ADMIN EDIT FARMER PROFILE -->
+  <div id="farmerModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Edit Farmer Profile</h3>
+        <button type="button" class="btn-icon" data-close-modal="farmerModal">&times;</button>
+      </div>
+      <form id="adminEditFarmerForm" class="structured-form">
+        <input type="hidden" id="editFarmerUserId" />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="editFarmerName">Full Name *</label>
+            <input id="editFarmerName" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="editFarmerPhone">Phone</label>
+            <input id="editFarmerPhone" type="text" />
+          </div>
+        </div>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label for="editFarmerVillage">Village</label>
+            <input id="editFarmerVillage" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="editFarmerDistrict">District</label>
+            <input id="editFarmerDistrict" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="editFarmerState">State</label>
+            <input id="editFarmerState" type="text" />
+          </div>
+        </div>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label for="editFarmerAcres">Farm Size (Acres)</label>
+            <input id="editFarmerAcres" type="number" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label for="editFarmerCrop">Primary Crop</label>
+            <input id="editFarmerCrop" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="editFarmerSoil">Soil Type</label>
+            <input id="editFarmerSoil" type="text" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="editFarmerIrrigation">Irrigation</label>
+            <input id="editFarmerIrrigation" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="editFarmerExp">Experience (Years)</label>
+            <input id="editFarmerExp" type="number" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editFarmerBio">Bio / Notes</label>
+          <input id="editFarmerBio" type="text" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="farmerModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes to DB</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT SOIL TEST -->
+  <div id="soilModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="soilModalTitle">Update Soil Test Record</h3>
+        <button type="button" class="btn-icon" data-close-modal="soilModal">&times;</button>
+      </div>
+      <form id="adminSoilForm" class="structured-form">
+        <input type="hidden" id="editSoilId" />
+        <div class="form-grid-2">
+          <div class="form-group" id="soilFarmerSelectWrap">
+            <label for="editSoilFarmerId">Farmer *</label>
+            <select id="editSoilFarmerId"></select>
+          </div>
+          <div class="form-group">
+            <label for="editSoilField">Field / Plot Name *</label>
+            <input id="editSoilField" type="text" required />
+          </div>
+        </div>
+        <div class="form-grid-4">
+          <div class="form-group">
+            <label for="editSoilPh">pH Level</label>
+            <input id="editSoilPh" type="number" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label for="editSoilN">Nitrogen (N)</label>
+            <input id="editSoilN" type="number" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label for="editSoilP">Phosphorus (P)</label>
+            <input id="editSoilP" type="number" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label for="editSoilK">Potassium (K)</label>
+            <input id="editSoilK" type="number" step="0.1" />
+          </div>
+        </div>
+        <div class="form-grid-4">
+          <div class="form-group">
+            <label for="editSoilOc">Org. Carbon %</label>
+            <input id="editSoilOc" type="number" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="editSoilMoisture">Moisture %</label>
+            <input id="editSoilMoisture" type="number" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label for="editSoilEc">EC (dS/m)</label>
+            <input id="editSoilEc" type="number" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="editSoilStatus">Status</label>
+            <select id="editSoilStatus">
+              <option value="Pending">Pending</option>
+              <option value="Sample Collected">Sample Collected</option>
+              <option value="Testing In Progress">Testing In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Action Needed">Action Needed</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="editSoilTexture">Soil Texture</label>
+            <input id="editSoilTexture" type="text" value="Loamy" />
+          </div>
+          <div class="form-group">
+            <label for="editSoilRec">Recommendation</label>
+            <input id="editSoilRec" type="text" placeholder="Fertilizer / lime / organic advice" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="soilModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Soil Test</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: LIST HARVEST / WHOLESALE LOT -->
+  <div id="listProductModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>List Harvest, Wholesale Lot, or Supply</h3>
+        <button type="button" class="btn-icon" data-close-modal="listProductModal">&times;</button>
+      </div>
+      <form id="listProductForm" class="structured-form">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="mktNewType">Listing Type *</label>
+            <select id="mktNewType">
+              <option value="produce">Sell Farmer Harvest (Direct)</option>
+              <option value="wholesale">Wholesale Bulk Lot</option>
+              <option value="supply">Agricultural Supply</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mktNewCategory">Category</label>
+            <select id="mktNewCategory">
+              <option value="Farmer Produce">Farmer Produce</option>
+              <option value="Wholesale">Wholesale</option>
+              <option value="Seeds">Seeds</option>
+              <option value="Fertilizers">Fertilizers</option>
+              <option value="Equipment">Equipment</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="mktNewTitle">Product / Crop Title *</label>
+          <input id="mktNewTitle" type="text" placeholder="e.g. Organic Finger Millet (10 Quintals)" required />
+        </div>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label for="mktNewPrice">Price (₹) *</label>
+            <input id="mktNewPrice" type="number" min="1" placeholder="2400" required />
+          </div>
+          <div class="form-group">
+            <label for="mktNewUnit">Unit</label>
+            <input id="mktNewUnit" type="text" value="per Quintal" />
+          </div>
+          <div class="form-group">
+            <label for="mktNewQty">Available Qty</label>
+            <input id="mktNewQty" type="number" min="1" value="20" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="mktNewLocation">Location / Mandi</label>
+          <input id="mktNewLocation" type="text" placeholder="e.g. Devanahalli, Bengaluru Rural" />
+        </div>
+        <div class="form-group">
+          <label for="mktNewDesc">Description</label>
+          <input id="mktNewDesc" type="text" placeholder="Grade, harvest date, moisture content..." />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="listProductModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SHOPPING CART & CHECKOUT -->
+  <div id="cartModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Marketplace Cart</h3>
+        <button type="button" class="btn-icon" data-close-modal="cartModal">&times;</button>
+      </div>
+      <div id="cartItemsBody" class="cart-items-list"></div>
+      <div class="cart-footer">
+        <div class="form-group">
+          <label for="cartAddress">Delivery / Pickup Address</label>
+          <input id="cartAddress" type="text" placeholder="Village, Taluk, District" />
+        </div>
+        <div class="cart-total-row">
+          <span>Total Amount:</span>
+          <strong id="cartTotalPrice">₹0</strong>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="cartModal">Continue Shopping</button>
+          <button type="button" id="placeOrderBtn" class="btn btn-primary">Confirm &amp; Place Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INFO / DETAILS / PRINTABLE REPORT -->
+  <div id="infoModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="infoModalTitle">Details</h3>
+        <button type="button" class="btn-icon" data-close-modal="infoModal">&times;</button>
+      </div>
+      <div id="infoModalBody"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline hidden" id="infoModalPrintBtn">Print Report</button>
+        <button type="button" class="btn btn-primary" data-close-modal="infoModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/i18n.js"></script>
+  <script src="/agri-scene.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
